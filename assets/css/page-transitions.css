@@ -1,0 +1,116 @@
+/* ========================================
+   页面切换过渡动画 - 优化版（快速但保留动画效果）
+   ======================================== */
+
+/* 页面切换过渡 - 淡入淡出 + 轻微位移 */
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.2s ease;
+  /* 提升到新的合成层，GPU 加速 */
+  will-change: opacity, transform;
+}
+
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* 布局切换过渡 */
+.layout-enter-active,
+.layout-leave-active {
+  transition: all 0.25s ease;
+  will-change: opacity, transform;
+}
+
+.layout-enter {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.layout-leave-to {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* ========================================
+   加载进度条（可选）
+   使用 Nuxt 的全局加载指示器 API
+   ======================================== */
+
+/* 自定义进度条样式（如果启用 loading 组件） */
+.nuxt-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  width: 0%;
+  opacity: 1;
+  transition: width 0.1s, opacity 0.4s;
+  background-color: #FFA500;
+  z-index: 999999;
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+}
+
+.nuxt-progress.nuxt-progress-notransition {
+  transition: none;
+}
+
+.nuxt-progress.nuxt-progress-failed {
+  background-color: #ff4444;
+}
+
+/* ========================================
+   页面切换加载状态
+   当页面正在切换时，添加视觉反馈
+   ======================================== */
+
+/* 页面切换时轻微降低内容不透明度（可选） */
+.nuxt__child-loading {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* ========================================
+   响应式调整
+   ======================================== */
+
+/* 移动端：减少位移距离，稍快的动画速度 */
+@media (max-width: 768px) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: all 0.18s ease;
+  }
+
+  .page-enter {
+    transform: translateY(5px);
+  }
+
+  .page-leave-to {
+    transform: translateY(-5px);
+  }
+}
+
+/* 优化性能：减少动画时用户的配置 */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active,
+  .layout-enter-active,
+  .layout-leave-active {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   页面切换加载指示器（顶部进度条）
+   这是一个轻量级的替代方案
+   ======================================== */
+
+/* 如果需要更明显的加载指示，可以在 layouts/default.vue 中使用 $nuxt.$loading */

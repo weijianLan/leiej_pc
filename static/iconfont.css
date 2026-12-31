@@ -1,0 +1,70 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 3062557 */
+  src: url('/iconfont.woff2') format('woff2'),
+       url('https://at.alicdn.com/t/font_3062557_n1gdc32oz6.woff?t=1652687050308') format('woff'),
+       url('https://at.alicdn.com/t/font_3062557_n1gdc32oz6.ttf?t=1652687050308') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-xianxiazhifu:before {
+  content: "\e605";
+}
+
+.icon-icon-test:before {
+  content: "\e667";
+}
+
+.icon-zhongwen:before {
+  content: "\e609";
+}
+
+.icon-yingwen:before {
+  content: "\e696";
+}
+
+.icon-ES-xibanyayu:before {
+  content: "\e852";
+}
+
+.icon-duoyuyan:before {
+  content: "\e663";
+}
+
+.icon-yue:before {
+  content: "\e620";
+}
+
+.icon-google:before {
+  content: "\ea0c";
+}
+
+.icon-facebookfacebook52:before {
+  content: "\e608";
+}
+
+.icon-tuitetwitter43:before {
+  content: "\e707";
+}
+
+.icon-google-circle:before {
+  content: "\e6f7";
+}
+
+.icon-paypal:before {
+  content: "\e67b";
+}
+
+.icon-fanyi:before {
+  content: "\e6cc";
+}
+
+.icon-xiajiantou:before {
+  content: "\eb6d";
+}

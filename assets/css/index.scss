@@ -1,0 +1,63 @@
+@charset "UTF-8";
+@import "./base.css";
+@import "./css.css";
+@import "./reset.css";
+
+/* ✅ 链接点击即时反馈 */
+a, .nuxt-link-active, [role="link"] {
+  &:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+}
+
+
+.user-com-tab{
+  border-bottom: 1px solid #ECECEC;
+  span{
+    position: relative;
+    height:60px;
+    line-height: 60px;
+    font-size: 16px;
+    color: #999999;
+    cursor: pointer;
+    padding: 0 26px 0 8px;
+    margin-right: 26px;
+    &.on{
+      color: #fc780e;
+      font-size: 18px;
+      &:after{
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -21px;
+        width: 100%;
+        height: 2px;
+        background: #fc780e;
+      }
+    }
+  }
+}
+.empty-box{
+  padding-top: 150px;
+  text-align: center;
+  p{
+    margin-top: 10px;
+    font-size: 12px;
+    color: #969696;
+  }
+  img{
+    display: inline-block;
+  }
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select,
+  .el-input__inner,
+  .el-textarea__inner,
+  .el-select .el-input__inner {
+    font-size: 16px !important;
+  }
+}

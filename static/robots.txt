@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /user/
+Disallow: /login
+Disallow: /payment
+Disallow: /order_
+Disallow: /refund_
+
+Sitemap: https://m.leiej.com/sitemap.xml

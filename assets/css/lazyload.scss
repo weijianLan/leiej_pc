@@ -1,0 +1,125 @@
+/**
+ * 图片懒加载样式
+ */
+
+// 懒加载图片的默认样式
+img[data-src] {
+  background-color: #f5f5f5;
+  min-height: 100px; // 防止布局抖动
+}
+
+// 加载中状态
+img.lazy-loading {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: lazy-loading-shimmer 1.5s ease-in-out infinite;
+
+  // 可选：添加加载图标
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ddd;
+    border-top-color: #999;
+    border-radius: 50%;
+    animation: lazy-loading-spinner 0.8s linear infinite;
+  }
+}
+
+// 加载完成状态（淡入效果）
+img.lazy-loaded {
+  animation: lazy-fade-in 0.3s ease-in;
+}
+
+// 加载失败状态
+img.lazy-error {
+  background-color: #ffebee;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23f44336" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+// 骨架屏加载动画
+@keyframes lazy-loading-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// 加载图标旋转动画
+@keyframes lazy-loading-spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// 图片淡入动画
+@keyframes lazy-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// 可选：不同尺寸的图片占位
+.lazy-placeholder {
+  &-small {
+    min-height: 80px;
+  }
+
+  &-medium {
+    min-height: 150px;
+  }
+
+  &-large {
+    min-height: 300px;
+  }
+
+  &-square {
+    position: relative;
+    padding-top: 100%; // 1:1 ratio
+    overflow: hidden;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &-wide {
+    position: relative;
+    padding-top: 56.25%; // 16:9 ratio
+    overflow: hidden;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

@@ -1,0 +1,105 @@
+.affiliate-page {
+  --affiliate-accent: #fc780e;
+  --affiliate-accent-hover: #e36700;
+  --affiliate-accent-active: #d45f00;
+}
+
+.affiliate-page .btn-primary,
+.affiliate-page .btn-secondary {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.affiliate-page .btn-primary {
+  border: 1px solid var(--affiliate-accent);
+  color: #fff;
+  background: var(--affiliate-accent);
+}
+
+.affiliate-page .btn-primary:hover:not(:disabled) {
+  border-color: var(--affiliate-accent-hover);
+  background: var(--affiliate-accent-hover);
+}
+
+.affiliate-page .btn-primary:active:not(:disabled) {
+  border-color: var(--affiliate-accent-active);
+  background: var(--affiliate-accent-active);
+}
+
+.affiliate-page .btn-primary:disabled,
+.affiliate-page .btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.affiliate-page .btn-secondary {
+  border: 1px solid #d1d5db;
+  color: #374151;
+  background: #fff;
+}
+
+.affiliate-page .btn-secondary:hover:not(:disabled) {
+  border-color: var(--affiliate-accent);
+  color: var(--affiliate-accent);
+}
+
+.affiliate-page .btn-primary:focus-visible,
+.affiliate-page .btn-secondary:focus-visible {
+  outline: 2px solid rgba(252, 120, 14, 0.35);
+  outline-offset: 2px;
+}
+
+.affiliate-page .tab-item {
+  position: relative;
+}
+
+.affiliate-page .tab-item::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--affiliate-accent);
+  content: '';
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.affiliate-page .tab-active .tab-text {
+  color: var(--affiliate-accent);
+  font-weight: 600;
+}
+
+.affiliate-page .tab-active::after {
+  transform: scaleX(1);
+}
+
+.affiliate-page .tab-inactive .tab-text {
+  color: #4b5563;
+}
+
+.affiliate-page .tab-inactive:hover .tab-text {
+  color: var(--affiliate-accent);
+}
+
+@media (max-width: 1023px) {
+  .affiliate-page .btn-primary,
+  .affiliate-page .btn-secondary {
+    min-height: 44px;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .affiliate-page {
+    padding-bottom: 24px;
+  }
+}
